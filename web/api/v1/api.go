@@ -481,6 +481,9 @@ func (api *API) query(r *http.Request) (result apiFuncResult) {
 
 	ctx = httputil.ContextFromRequest(ctx, r)
 
+	//传递参数sgroup
+	ctx = context.WithValue(ctx, "sgroup", r.FormValue("sgroup"))
+
 	res := qry.Exec(ctx)
 	if res.Err != nil {
 		return apiFuncResult{nil, returnAPIError(res.Err), res.Warnings, qry.Close}
